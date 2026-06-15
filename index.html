@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Estacionamiento IoT</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f172a; margin: 0; padding: 25px; color: #f8fafc; }
+        h1 { text-align: center; color: #38bdf8; margin-bottom: 30px; font-weight: 600; }
+        .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .card { background: #1e293b; padding: 25px; border-radius: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-align: center; border-top: 5px solid #38bdf8; }
+        .card.money { border-top-color: #4ade80; }
+        .card.alerts { border-top-color: #f87171; }
+        .card h3 { margin: 0; color: #94a3b8; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .card p { margin: 12px 0 0; font-size: 36px; font-weight: bold; color: #f1f5f9; }
+        .container-tables { display: grid; grid-template-columns: 2fr 1fr; gap: 25px; }
+        .box { background: #1e293b; padding: 20px; border-radius: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        h2 { margin-top: 0; font-size: 18px; color: #e2e8f0; border-bottom: 1px solid #334155; padding-bottom: 12px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 10px; }
+        th, td { padding: 14px; border-bottom: 1px solid #334155; font-size: 14px; }
+        th { background: #334155; color: #94a3b8; font-weight: 500; }
+        td { color: #cbd5e1; }
+        .badge { padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; text-transform: uppercase; }
+        .badge.paid { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
+        .badge.pending { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+        .btn-pagar { background: #22c55e; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.2s; }
+        .btn-pagar:hover { background: #16a34a; }
+        .alert-item { background: rgba(248, 113, 113, 0.1); border-left: 4px solid #f87171; padding: 12px; margin-bottom: 10px; border-radius: 4px; font-size: 13px; color: #fca5a5; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <h1>PANEL CENTRAL DE GESTIÓN ADMINISTRATIVA - IoT</h1>
+    
+    <div class="grid-cards">
+        <div class="card">
+            <h3>Vehículos Estacionados</h3>
+            <p id="count-internos">0</p>
+        </div>
+        <div class="card money">
+            <h3>Ingresos Recaudados</h3>
+            <p id="total-ingresos">S/. 0.00</p>
+        </div>
+        <div class="card alerts">
+            <h3>Alertas / Incidencias</h3>
+            <p id="count-incidencias">0</p>
+        </div>
+    </div>
+
+    <div class="container-tables">
+        <div class="box">
+            <h2>Ingresos y Salidas Recientes</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>UID RFID</th>
+                        <th>Placa</th>
+                        <th>Hora Ingreso</th>
+                        <th>Monto Actual</th>
+                        <th>Estado</th>
+                        <th>Acción Operador</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-movimientos">
+                    </tbody>
+            </table>
+        </div>
+        
+        <div class="box">
+            <h2>Historial de Incidencias</h2>
+            <div id="lista-incidencias">
+                </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
